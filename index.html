@@ -124,6 +124,23 @@ footer .in{max-width:1240px;margin:0 auto;padding:18px max(3vw,16px);display:fle
 @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}aside{display:none}.mnav{display:flex;gap:6px;overflow-x:auto;padding:8px max(3vw,16px);border-top:1px solid var(--line);scrollbar-width:none}.mnav a{flex:none;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px}.mnav a:hover{text-decoration:none;color:var(--ink)}}
 @media(max-width:700px){body{font-size:15.5px}section{padding:20px 0}.step{grid-template-columns:minmax(0,1fr);gap:16px}.phone{margin:0 auto;width:210px}.scr{height:360px}.facts{gap:4px 14px}.hd .pg{font-size:12px}.prod{grid-template-columns:minmax(0,1fr)}.prod img{aspect-ratio:16/9}.hd span,.hd .bar{display:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td:first-child{font-weight:600}}
+
+/* mobile reading mode */
+button.show{display:none}
+@media(max-width:700px){
+ .step .phone{display:none}
+ .step.open .phone{display:block}
+ button.show{display:inline-flex;align-items:center;gap:6px;font:500 14px Inter,sans-serif;color:var(--acc);background:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;margin:2px 0 4px;cursor:pointer}
+ .step.open button.show{color:var(--sub)}
+ #overview .muted{display:none}
+ #overview p{font-size:15px}
+ .callout{font-size:14px;padding:10px 12px}
+ .result{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;justify-items:initial;padding-bottom:8px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+ .result figure{flex:0 0 auto;scroll-snap-align:center}
+ .prod img{aspect-ratio:5/2}
+ .swipe{display:block!important}
+}
+.swipe{display:none;font-size:13px;color:var(--sub);margin-top:4px}
 </style>
 </head>
 <body>
@@ -317,6 +334,7 @@ footer .in{max-width:1240px;margin:0 auto;padding:18px max(3vw,16px);display:fle
 <section id="result">
  <h2>What the finished catalog looks like<span class="sample">Sample prices</span></h2>
  <p>This is what customers will see once all three products are approved. The prices here are examples only, so use your real prices in step 5.</p>
+ <div class="swipe">Swipe sideways to see all three screens ›</div>
  <div class="result">
   <figure><div class="phone" aria-hidden="true"><div class="scr">
    <div class="top">‹ Business info</div>
@@ -392,6 +410,14 @@ document.addEventListener("click",async e=>{
  try{await navigator.clipboard.writeText(el.textContent);b.textContent="Copied";b.classList.add("ok");}
  catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected";}
  setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500);
+});
+
+
+document.querySelectorAll(".step").forEach(st=>{
+ const ph=st.querySelector(".phone"),txt=st.firstElementChild; if(!ph||!txt) return;
+ const b=document.createElement("button");b.type="button";b.className="show";b.textContent="Show the screen";b.setAttribute("aria-expanded","false");
+ const done=txt.querySelector(".done"); txt.insertBefore(b,done);
+ b.addEventListener("click",()=>{const o=st.classList.toggle("open");b.textContent=o?"Hide the screen":"Show the screen";b.setAttribute("aria-expanded",String(o));if(o)ph.scrollIntoView({block:"nearest",behavior:"smooth"});});
 });
 
 const boxes=[...document.querySelectorAll(".done input")],bar=document.getElementById("pgb"),txt=document.getElementById("pgt"),KEY="kaven-sop-steps-v2";
