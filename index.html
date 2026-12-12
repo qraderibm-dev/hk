@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaVen catalogue SOP</title>
+<meta name="claude:search" content="A help-center style standard operating procedure for setting up a product catalogue in the WhatsApp Business app for a small handmade gift shop. A sidebar lists the sections; each numbered step has short instructions, the menu path and a simple phone illustration of the screen. Ends with copy-ready product details and a troubleshooting table, in a quiet, neutral documentation layout that works on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#161718);--soft:light-dark(#f3f3f1,#1f2022);--ink:light-dark(#2b2d31,#e4e4e2);--sub:light-dark(#6f7177,#9a9ca1);--line:light-dark(#e6e6e3,#2c2e31);--acc:light-dark(#4f6378,#9fb2c6);--accbg:light-dark(#eef1f4,#22272d);--ok:light-dark(#5f7d6a,#8fb09b);--wa:#2f6f62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}@media(max-width:960px){html{scroll-padding-top:110px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacing:-.01em;margin:4px 0 10px;font-weight:600}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+code,kbd{font:500 13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+/* header */
+.hd{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:10px max(3vw,16px)}
+.hd img{width:28px;height:28px;border-radius:50%}
+.hd b{font-weight:600}
+.hd span{color:var(--sub);font-size:14px}
+.hd .pg{margin-left:auto;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.hd .bar{width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.hd .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+/* layout */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:28px max(3vw,16px) 56px}
+aside nav{position:sticky;top:76px;font-size:14px}
+aside small{display:block;color:var(--sub);font-weight:600;font-size:12px;margin:0 0 8px}
+aside a{display:block;color:var(--sub);padding:5px 10px;border-left:2px solid var(--line)}
+aside a:hover{color:var(--ink);text-decoration:none;border-color:var(--sub)}
+aside a.sub{padding-left:22px;font-size:13.5px}
+.crumb{font-size:13px;color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--sub);margin:0 0 20px}
+.facts b{color:var(--ink);font-weight:600}
+section{padding:24px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0;padding-top:0}
+.callout{display:flex;gap:10px;background:var(--accbg);border-radius:8px;padding:12px 14px;font-size:15px;margin:12px 0;max-width:68ch}
+.callout b{flex:none}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:600;background:var(--soft)}
+.tw{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tw tr:last-child td{border-bottom:0}
+/* steps */
+.step{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:start}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--sub);font-size:13px;font-weight:600;margin-right:10px;vertical-align:2px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 12px;font-size:14px}
+.path i{color:var(--sub);font-style:normal}
+ol.sub{margin:0 0 10px;padding-left:20px}
+ol.sub li{margin:3px 0}
+.done{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer;min-height:44px}
+.done input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+/* phone */
+.phone{width:230px;border-radius:30px;padding:6px;background:#2b2d31;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.scr{border-radius:24px;overflow:hidden;background:#fff;color:#111b21;height:400px;display:flex;flex-direction:column;font:12px/1.35 Inter,system-ui,sans-serif;position:relative}
+.top{background:var(--wa);color:#fff;padding:26px 12px 9px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.top .r{margin-left:auto;font-weight:600;position:relative}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #eef0f2;position:relative}
+.ic{width:26px;height:26px;border-radius:50%;background:#e7f3ef;flex:none;display:grid;place-items:center}
+.ic svg{width:15px;height:15px;stroke:var(--wa);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row small{display:block;color:#667781;font-size:10.5px}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #eef0f2;font-size:10px;text-align:center;padding:6px 0 10px;color:#54656f}
+.tabs .on{color:var(--wa);font-weight:700}
+.btn{margin:10px 12px;background:var(--wa);color:#fff;text-align:center;border-radius:20px;padding:9px;font-weight:600;position:relative}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:10px 12px 4px}
+.ph div{aspect-ratio:1;border-radius:6px;background:#f0f2f5;display:grid;place-items:center;color:#8696a0;font-size:16px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.fld{margin:2px 12px;border-bottom:1px solid #e9edef;padding:5px 0;min-height:32px}
+.fld small{color:#667781;font-size:9.5px;display:block}
+.item{display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #eef0f2;align-items:center;position:relative}
+.item img{width:38px;height:38px;border-radius:6px;object-fit:cover}
+.item small{display:block;color:#667781}
+.pill{display:inline-block;font-size:9.5px;font-weight:600;padding:1px 6px;border-radius:999px;background:#f1ede4;color:#7a6a4a}
+.pill.g{background:#e6eee8;color:#4a6655}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:8px 0 16px}
+.sheet .o{padding:10px 14px;position:relative}
+.hl{box-shadow:inset 0 0 0 1.5px #4f6378;border-radius:6px;background:rgba(79,99,120,.07)}
+.dot{position:absolute;right:10px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#4f6378;box-shadow:0 0 0 4px rgba(79,99,120,.18)}
+@media(prefers-reduced-motion:no-preference){.dot{animation:p 2s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 7px rgba(79,99,120,.08)}}}
+/* products */
+.prods{display:grid;gap:16px}
+.prod{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;border:1px solid var(--line);border-radius:10px;padding:14px}
+.prod img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.prod table td:first-child{width:130px;color:var(--sub);font-size:14px}
+.prod table td{padding:8px 0;border-bottom:1px solid var(--line)}
+.prod table tr:last-child td{border-bottom:0}
+.cv{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.cv span{white-space:pre-line}
+button.copy{flex:none;font:500 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:0 10px;min-height:32px;cursor:pointer}
+button.copy:hover{background:var(--soft)}
+button.copy.ok{color:var(--ok);border-color:var(--ok)}
+.muted{color:var(--sub)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer .in{max-width:1240px;margin:0 auto;padding:18px max(3vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.mnav{display:none}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}aside{display:none}.mnav{display:flex;gap:6px;overflow-x:auto;padding:8px max(3vw,16px);border-top:1px solid var(--line);scrollbar-width:none}.mnav a{flex:none;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px}.mnav a:hover{text-decoration:none;color:var(--ink)}}
+@media(max-width:700px){body{font-size:15.5px}section{padding:20px 0}.step{grid-template-columns:minmax(0,1fr);gap:16px}.phone{margin:0 auto;width:210px}.scr{height:360px}.facts{gap:4px 14px}.hd .pg{font-size:12px}.prod{grid-template-columns:minmax(0,1fr)}.prod img{aspect-ratio:16/9}.hd span,.hd .bar{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td:first-child{font-weight:600}}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="in">
+ <img src="assets/logo.jpg" alt=""><b>KaVen Creations</b><span>Help · WhatsApp Business</span>
+ <div class="pg"><span id="pgt">0 of 8 done</span><div class="bar" role="progressbar" aria-label="Steps completed" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pgb"><i></i></div></div>
+</div>
+<nav class="mnav" aria-label="Steps"><a href="#prereq">Start</a><a href="#s1">1 Profile</a><a href="#s2">2 Catalog</a><a href="#s3">3 New item</a><a href="#s4">4 Photos</a><a href="#s5">5 Details</a><a href="#s6">6 Review</a><a href="#s7">7 Others</a><a href="#s8">8 Share</a><a href="#products">Products</a><a href="#help">Help</a></nav>
+</header>
+
+<div class="layout">
+<aside><nav aria-label="On this page">
+ <small>On this page</small>
+ <a href="#overview">Overview</a>
+ <a href="#prereq">Before you start</a>
+ <a href="#s1" class="sub">1. Business profile</a>
+ <a href="#s2" class="sub">2. Open Catalog</a>
+ <a href="#s3" class="sub">3. Add new item</a>
+ <a href="#s4" class="sub">4. Add photos</a>
+ <a href="#s5" class="sub">5. Item details</a>
+ <a href="#s6" class="sub">6. Review</a>
+ <a href="#s7" class="sub">7. Other products</a>
+ <a href="#s8" class="sub">8. Share link</a>
+ <a href="#products">Product details</a>
+ <a href="#help">Troubleshooting</a>
+</nav></aside>
+
+<main>
+<section id="overview">
+ <div class="crumb">Help center › WhatsApp Business › Catalog</div>
+ <h1>Set up the WhatsApp Business catalog</h1>
+ <div class="facts"><span><b>8 steps</b></span><span>About <b>20 minutes</b></span><span>Done on the <b>business phone</b></span><span>Cost: <b>free</b></span></div>
+ <p>The catalog lets customers browse our products, with photos, prices and descriptions, from our WhatsApp profile and message us to order. This guide adds the three current products: the candle, the rose bouquet and the key holder.</p>
+ <p class="muted">Tick each step as you finish it. The progress bar at the top keeps track, even if you close the page.</p>
+</section>
+
+<section id="prereq">
+ <h2>Before you start</h2>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>You need</th><th>Details</th></tr></thead>
+  <tbody>
+   <tr><td>WhatsApp Business app</td><td>Installed on the business phone and updated to the latest version.</td></tr>
+   <tr><td>Product photos</td><td>The file <code>KaVen_WhatsApp_Catalogue.zip</code> saved on the phone. Open it in the <b>Files</b> app and tap <b>Extract</b>. If it was sent on WhatsApp, it must arrive as a <b>document</b> (zip file), not as photos.</td></tr>
+   <tr><td>Prices</td><td>One price each for the candle, the bouquet and the key holder.</td></tr>
+   <tr><td>Product text</td><td>Ready to copy in <a href="#products">Product details</a>.</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="s1"><div class="step"><div>
+ <h3><span class="num">1</span>Set up the business profile</h3>
+ <div class="path"><kbd>Tools</kbd><i>›</i><kbd>Business profile</kbd></div>
+ <ol class="sub">
+  <li>Tap the profile photo and choose <code>profile_photo.jpg</code>.</li>
+  <li>Tap <b>Description</b>, paste the text below, and save.</li>
+  <li>Set <b>Category</b> to <i>Shopping &amp; retail</i>.</li>
+ </ol>
+ <div class="tw" style="max-width:68ch"><table><tr><td><div class="cv"><span id="desc">Handmade gifts, lovingly created. Satin rose bouquets, scented candles and key holders. Message us to order.</span><button class="copy" data-t="desc">Copy</button></div></td></tr></table></div>
+ <div class="callout"><b>Note</b><span>No Tools tab? Tap <b>⋮ More options</b> › <b>Business tools</b> › <b>Business profile</b>.</span></div>
+ <label class="done"><input type="checkbox" id="c1"> Mark step 1 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">Tools</div>
+  <div class="row hl"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div>Business profile<small>Photo, description, hours</small></div><span class="dot"></span></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></div><div>Catalog<small>Show products and services</small></div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg></div><div>Greeting message</div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 9 4a6 6 0 0 0 11 11z"/></svg></div><div>Away message</div></div>
+  <div class="tabs"><div>Chats</div><div>Updates</div><div>Calls</div><div class="on">Tools</div></div>
+ </div></div>
+</div></section>
+
+<section id="s2"><div class="step"><div>
+ <h3><span class="num">2</span>Open Catalog</h3>
+ <div class="path"><kbd>Tools</kbd><i>›</i><kbd>Catalog</kbd></div>
+ <p>Go back to the Tools tab and tap <b>Catalog</b>.</p>
+ <label class="done"><input type="checkbox" id="c2"> Mark step 2 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">Tools</div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div>Business profile<small>Photo, description, hours</small></div></div>
+  <div class="row hl"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></div><div>Catalog<small>Show products and services</small></div><span class="dot"></span></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg></div><div>Greeting message</div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 9 4a6 6 0 0 0 11 11z"/></svg></div><div>Away message</div></div>
+  <div class="tabs"><div>Chats</div><div>Updates</div><div>Calls</div><div class="on">Tools</div></div>
+ </div></div>
+</div></section>
+
+<section id="s3"><div class="step"><div>
+ <h3><span class="num">3</span>Add a new item</h3>
+ <p>Tap <b>Add new item</b>. A blank product form opens.</p>
+ <label class="done"><input type="checkbox" id="c3"> Mark step 3 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">‹ Catalog</div>
+  <div style="padding:48px 22px 16px;text-align:center;color:#667781">Your catalog is empty. Add products and services so customers can browse them.</div>
+  <div class="btn" style="box-shadow:0 0 0 2px #fff,0 0 0 4px #4f6378">Add new item</div>
+ </div></div>
+</div></section>
+
+<section id="s4"><div class="step"><div>
+ <h3><span class="num">4</span>Add the product photos</h3>
+ <p>Tap <b>Add images</b> and select the photos in the product's folder. Select photo <b>1</b> first: the first photo is the cover customers see. Up to 10 photos per item.</p>
+ <div class="callout"><b>Start with</b><span>the candle, folder <code>1_Candle</code>.</span></div>
+ <label class="done"><input type="checkbox" id="c4"> Mark step 4 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">‹ Add item</div>
+  <div class="ph"><div><img src="assets/candle.jpg" alt=""></div><div class="hl">＋</div><div></div><div></div></div>
+  <div style="padding:0 12px 6px;color:#667781;font-size:10px">Add images · up to 10</div>
+  <div class="fld"><small>Item name (required)</small></div>
+  <div class="fld"><small>Price (optional)</small></div>
+  <div class="fld"><small>Description (optional)</small></div>
+  <div class="fld"><small>Country of origin (required)</small></div>
+ </div></div>
+</div></section>
+
+<section id="s5"><div class="step"><div>
+ <h3><span class="num">5</span>Enter the item details and save</h3>
+ <div class="tw" style="max-width:68ch"><table class="stack">
+  <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+  <tbody>
+   <tr><td>Item name</td><td>Copy from <a href="#products">Product details</a>. Required, and it must be unique.</td></tr>
+   <tr><td>Price</td><td>Type the price.</td></tr>
+   <tr><td>Description</td><td>Copy from <a href="#products">Product details</a>.</td></tr>
+   <tr><td>Link, Item code</td><td>Leave empty.</td></tr>
+   <tr><td>Country of origin</td><td><b>India</b>. Required by WhatsApp.</td></tr>
+  </tbody>
+ </table></div>
+ <p style="margin-top:12px">Tap <b>Save</b>.</p>
+ <label class="done"><input type="checkbox" id="c5"> Mark step 5 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">‹ Add item<span class="r hl" style="padding:2px 6px;box-shadow:0 0 0 2px #fff">Save</span></div>
+  <div class="ph"><div><img src="assets/candle.jpg" alt=""></div><div></div><div></div><div></div></div>
+  <div class="fld"><small>Item name</small>Scented Candle, Blue Crystal Glass</div>
+  <div class="fld"><small>Price</small>₹ —</div>
+  <div class="fld"><small>Description</small>Hand-poured scented candle in a cut-crystal glass…</div>
+  <div class="fld"><small>Link</small></div>
+  <div class="fld"><small>Country of origin</small>India</div>
+ </div></div>
+</div></section>
+
+<section id="s6"><div class="step"><div>
+ <h3><span class="num">6</span>Wait for review</h3>
+ <p>WhatsApp checks each new item against its commerce policy. Until it's approved, the item is marked as in review and customers can't see it. This is usually quick.</p>
+ <label class="done"><input type="checkbox" id="c6"> Mark step 6 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">‹ Catalog</div>
+  <div class="item hl"><img src="assets/candle.jpg" alt=""><div><b>Scented Candle</b><small>₹ —</small><span class="pill">In review</span></div></div>
+  <div class="btn">Add new item</div>
+ </div></div>
+</div></section>
+
+<section id="s7"><div class="step"><div>
+ <h3><span class="num">7</span>Add the other two products</h3>
+ <p>Repeat steps 3 to 5 for the other two products, one at a time:</p>
+ <ol class="sub"><li>Rose bouquet, folder <code>2_Rose_Bouquet</code></li><li>Key holder, folder <code>3_Teddy_Key_Holder</code></li></ol>
+ <label class="done"><input type="checkbox" id="c7"> Mark step 7 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">‹ Catalog</div>
+  <div class="item"><img src="assets/candle.jpg" alt=""><div><b>Scented Candle</b><span class="pill g">Approved</span></div></div>
+  <div class="item"><img src="assets/bouquet.jpg" alt=""><div><b>Satin Rose Bouquet</b><span class="pill g">Approved</span></div></div>
+  <div class="item"><img src="assets/keyholder.jpg" alt=""><div><b>Panda Teddy Key Holder</b><span class="pill">In review</span></div></div>
+  <div class="btn">Add new item</div>
+ </div></div>
+</div></section>
+
+<section id="s8"><div class="step"><div>
+ <h3><span class="num">8</span>Share the catalog link</h3>
+ <div class="path"><kbd>Tools</kbd><i>›</i><kbd>Catalog</kbd><i>›</i><kbd>Share link</kbd></div>
+ <ul class="sub" style="padding-left:20px;margin:0 0 10px">
+  <li><b>Copy link</b>: for the Instagram bio and posts.</li>
+  <li><b>Send link via WhatsApp</b>: to send it to a customer.</li>
+  <li>To share one product, open it and tap <b>Share</b>.</li>
+ </ul>
+ <label class="done"><input type="checkbox" id="c8"> Mark step 8 as done</label>
+</div>
+ <div class="phone" aria-hidden="true"><div class="scr">
+  <div class="top">‹ Catalog<span class="r">⤴</span></div>
+  <div class="item"><img src="assets/candle.jpg" alt=""><div><b>Scented Candle</b></div></div>
+  <div class="item"><img src="assets/bouquet.jpg" alt=""><div><b>Satin Rose Bouquet</b></div></div>
+  <div class="item"><img src="assets/keyholder.jpg" alt=""><div><b>Panda Teddy Key Holder</b></div></div>
+  <div class="sheet"><div class="o">Send link via WhatsApp</div><div class="o hl">Copy link<span class="dot"></span></div><div class="o">Share link via…</div></div>
+ </div></div>
+</div></section>
+
+<section id="products">
+ <h2>Product details</h2>
+ <p class="muted">Copy each value into the matching field in step 5.</p>
+ <div class="prods" id="prods"></div>
+</section>
+
+<section id="help">
+ <h2>Troubleshooting</h2>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+  <tbody>
+   <tr><td>Catalog isn't in Tools</td><td>Update WhatsApp Business, then check <b>⋮ More options › Business tools</b>.</td></tr>
+   <tr><td>"Item couldn't be saved"</td><td>Wait a few minutes, check the connection, add items one at a time, and restart the app.</td></tr>
+   <tr><td>Item rejected</td><td>Make sure the photos show the product clearly and the name is unique. Edit the item and save again.</td></tr>
+   <tr><td>Photos look blurry</td><td>Use the photos from the extracted zip file, not photos forwarded in a chat. Chat photos are compressed.</td></tr>
+   <tr><td>Still stuck</td><td>Send a screenshot. The setup can also be finished from the laptop with WhatsApp Web.</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted" style="margin-top:14px;font-size:14px">Based on WhatsApp's Help Center: <a href="https://faq.whatsapp.com/833697274483076/">Create and maintain a catalog</a> · <a href="https://faq.whatsapp.com/487917009931629/">Sharing catalog links</a> · <a href="https://faq.whatsapp.com/665179381840568/">Edit your business profile</a> · <a href="https://faq.whatsapp.com/780175293074108">Issues using catalog</a>. Screens are simplified drawings, and labels can differ slightly between phones.</p>
+</section>
+</main>
+</div>
+
+<footer><div class="in"><span>KaVen Creations · Internal guide</span><span>WhatsApp is a trademark of Meta Platforms, Inc. This guide is independent.</span></div></footer>
+
+<script>
+{
+const P=[
+ {img:"assets/candle.jpg",folder:"1_Candle",name:"Scented Candle, Blue Crystal Glass",desc:"Hand-poured scented candle in a cut-crystal glass with a gold rim, finished with copper-leaf flakes. A calm, cosy gift for birthdays, housewarmings and festivals.\nHandmade by KaVen Creations, so every piece is slightly unique. Message us to order."},
+ {img:"assets/bouquet.jpg",folder:"2_Rose_Bouquet",name:"Satin Rose Bouquet (3 roses)",desc:"Three handcrafted red satin ribbon roses, wrapped in kraft newspaper paper and tied with a red satin ribbon. They never wilt: a forever bouquet for anniversaries, Valentine's Day and thank-yous.\nHandmade by KaVen Creations. Message us to order."},
+ {img:"assets/keyholder.jpg",folder:"3_Teddy_Key_Holder",name:"Panda Teddy Key Holder",desc:"Hand-painted wall key holder with a little panda teddy, a glitter shelf, red roses, flowers and 5 metal hooks. Brightens up any entrance or kids' room.\nHandmade by KaVen Creations. Message us to order."}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cp=(id,v)=>`<div class="cv"><span id="${id}">${esc(v)}</span><button class="copy" data-t="${id}">Copy</button></div>`;
+document.getElementById("prods").innerHTML=P.map((p,i)=>`<div class="prod"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><table>
+<tr><td>Photos folder</td><td><code>${p.folder}</code></td></tr>
+<tr><td>Item name</td><td>${cp("n"+i,p.name)}</td></tr>
+<tr><td>Price</td><td class="muted">Type the price</td></tr>
+<tr><td>Description</td><td>${cp("d"+i,p.desc)}</td></tr>
+<tr><td>Country of origin</td><td>India</td></tr>
+</table></div>`).join("");
+
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button.copy"); if(!b) return;
+ const el=document.getElementById(b.dataset.t);
+ try{await navigator.clipboard.writeText(el.textContent);b.textContent="Copied";b.classList.add("ok");}
+ catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected";}
+ setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500);
+});
+
+const boxes=[...document.querySelectorAll(".done input")],bar=document.getElementById("pgb"),txt=document.getElementById("pgt"),KEY="kaven-sop-steps-v2";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch{}
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;bar.firstElementChild.style.width=(n/boxes.length*100)+"%";bar.setAttribute("aria-valuenow",n);txt.textContent=n+" of "+boxes.length+" done";};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener("change",()=>{saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{};upd();});});
+upd();
+}
+</script>
+</body>
+</html>
